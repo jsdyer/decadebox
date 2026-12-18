@@ -1,16 +1,29 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "decadebox",
+  "title": "Decade Box",
+  "description": "Pick a day in 1995. Check the weather and Canada’s number one song, spend $10 on groceries and time a dial-up download.",
+  "category": "media",
+  "tags": [
+    "1995",
+    "Canadian history",
+    "1990s",
+    "birthday",
+    "RPM singles",
+    "nostalgia",
+    "groceries",
+    "historical weather",
+    "modems",
+    "dial-up internet",
+    "Vancouver",
+    "Halifax"
+  ],
+  "icon": "cassette-tape",
+  "url": "/decadebox/",
+  "source": "https://github.com/jsdyer/decadebox",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Saved 1995 station observations, Canadian food prices and RPM number ones accompany a dial-up time estimate."
   }
 }

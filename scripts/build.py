@@ -93,7 +93,22 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    datasets = []
+    if slug == 'decadebox' and on_coolcode and asset_prefix == './':
+        base = "https://coolcode.ca/decadebox/"
+        datasets.append({
+            "@type": "Dataset", "@id": base + "#edition", "url": base + "#sources",
+            "name": "Decade Box · Canada in 1995",
+            "description": "Daily weather at selected Canadian stations, monthly national food prices and RPM number-one listings for exploring 1995. The first day uses the last listing of 1994.",
+            "temporalCoverage": "1994-12-26/1995-12-31", "spatialCoverage": "Canada",
+            "creator": {"@type": "Organization", "name": "CoolCode.ca"},
+            "isBasedOn": ["https://api.weather.gc.ca/collections/climate-daily?lang=en",
+                          "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201",
+                          "https://coolcode.ca/charttimemachine/"],
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                             "contentUrl": base + "desk-2026-12-18.json"},
+        })
+    return add_search_metadata(page, tool, category="EducationalApplication", datasets=datasets)
 
 
 def build(root=ROOT):

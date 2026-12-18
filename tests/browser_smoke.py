@@ -1,93 +1,114 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Visit a project-path build in Chromium with no network dependencies."""
+import os
+import shutil
+import tempfile
+import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil
-import tempfile
-import sys
-import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+def capture(page, path):
+    """Retry only the transient compositor failure seen on headless Chromium."""
+    for attempt in range(3):
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                for mode in ("light", "dark"):
-                    page.emulate_media(color_scheme=mode)
-                    for theme in ("forest", "clay", "orchid", "lagoon", "cobalt"):
-                        ratios = page.evaluate("""theme => {
-                          document.documentElement.dataset.theme = theme;
-                          function luminance(rgb) {
-                            const values = rgb.match(/[0-9]+/g).slice(0,3).map(n => n/255)
-                              .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
-                            return .2126*values[0]+.7152*values[1]+.0722*values[2];
-                          }
-                          return [['body','body'],['#status','section'],['#input','#input'],['#sample','#sample']]
-                            .map(([fg,bg]) => {
-                              const a=luminance(getComputedStyle(document.querySelector(fg)).color);
-                              const b=luminance(getComputedStyle(document.querySelector(bg)).backgroundColor);
-                              return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-                            });
-                        }""", theme)
-                        assert min(ratios) >= 4.5, (theme, mode, ratios)
-                assert not errors, errors
+            page.screenshot(path=str(path), full_page=attempt < 2, animations="disabled")
+            return
+        except Error as error:
+            if "Page.captureScreenshot" not in str(error) or "Unable to capture screenshot" not in str(error) or attempt == 2:
+                raise
+            page.wait_for_timeout(250 * (attempt + 1))
+
+
+def main():
+    checks = ROOT/'browser-checks'
+    checks.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as root:
+        shutil.copytree(ROOT/'dist', Path(root)/'decadebox')
+        handler = partial(Quiet, directory=root)
+        with ThreadingHTTPServer(('127.0.0.1', 0), handler) as http:
+            threading.Thread(target=http.serve_forever, daemon=True).start()
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+                url = f'http://127.0.0.1:{http.server_port}/decadebox/'
+                for w in (1280, 768, 390, 320):
+                    p = browser.new_page(viewport={'width':w,'height':900})
+                    p.set_default_timeout(8000)
+                    p.route('**/assets/tool-metrics.js', lambda r:r.fulfill(body='',content_type='text/javascript'))
+                    errors = []
+                    p.on('pageerror',lambda e: errors.append(str(e)))
+                    p.goto(url)
+                    p.locator('#desk').wait_for()
+                    assert p.inner_text('#artist') == 'Bryan Adams'
+                    assert p.inner_text('#high') == '24.6 °C'
+                    assert p.inner_text('#total') == '$5.59'
+                    assert p.inner_text('#timer') == '6 min 40 s'
+                    assert p.locator('#date').bounding_box()['y'] < 540
+                    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    capture(p, checks / f'desk-{w}.png')
+                    p.select_option('#station','8202250')
+                    assert p.inner_text('#high') == '16.0 °C'
+                    assert p.inner_text('#precip') == '2.8 mm'
+                    p.click('#next')
+                    assert p.inner_text('#song') == 'Leave Virginia Alone'
+                    assert p.inner_text('#high') == '25.3 °C'
+                    assert p.get_attribute('#chartlink','href').endswith('#date=1995-07-08')
+                    assert '8202250.1995.7.8' in p.get_attribute('#original','href')
+                    p.click('#week button:first-child')
+                    assert p.input_value('#date') == '1995-07-05'
+                    p.click('#empty')
+                    assert p.inner_text('#total') == '$0.00'
+                    assert not p.locator('#basketlink').is_visible()
+                    p.click('#refill')
+                    p.select_option('#product','v735165')
+                    p.click('#add')
+                    assert 'Over $10' in p.inner_text('#change')
+                    assert 'v735165.1' in p.get_attribute('#basketlink','href')
+                    p.locator('#receipt button').last.click()
+                    assert p.inner_text('#total') == '$5.59'
+                    p.select_option('#rate','14400')
+                    assert p.inner_text('#timer') == '13 min 20 s'
+                    p.fill('#size','0')
+                    assert p.is_disabled('#copy')
+                    p.fill('#size','90')
+                    assert p.inner_text('#timer') == '50 s'
+                    p.click('#bookmark')
+                    p.reload()
+                    p.locator('#desk').wait_for()
+                    assert p.input_value('#station') == '8202250'
+                    assert p.input_value('#date') == '1995-07-05'
+                    assert p.inner_text('#timer') == '50 s'
+                    p.click('#reset')
+                    p.click('#peak')
+                    assert p.input_value('#date') == '1995-06-29'
+                    p.fill('#date','1995-01-01')
+                    assert p.is_disabled('#prev')
+                    assert p.inner_text('#artist') == 'Bon Jovi'
+                    assert p.inner_text('#total') == '$5.54'
+                    p.fill('#date','1995-12-31')
+                    assert p.is_disabled('#next')
+                    assert p.inner_text('#artist') == 'Alanis Morissette'
+                    p.goto(url+'#date=1995-12-01&station=1108447')
+                    p.wait_for_function("document.querySelector('#high').textContent === '—'")
+                    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    p.goto(url+'#date=1996-01-01&station=constructor')
+                    p.locator('#warning').wait_for()
+                    p.emulate_media(media='print')
+                    assert p.locator('#receipt').is_visible() and not p.locator('#controls').is_visible()
+                    assert not errors,errors
+                    p.close()
+                    print('Browser verified at width',w)
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
-        finally:
-            server.shutdown()
+            http.shutdown()
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

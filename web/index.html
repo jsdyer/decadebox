@@ -1,40 +1,151 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <title>Explore 1995 in Canada with weather, songs and prices · CoolCode</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
+<a class="skip" href="#controls">Skip to date</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a>
+  <nav aria-label="On this page"><a href="#groceries">Groceries</a> <a href="#transfer">Dial-up</a> <a href="#sources">Sources</a></nav>
+</header>
+<main>
+  <div class="mast">
+    <span class="icon" aria-hidden="true"></span>
     <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
+    <p>{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  </div>
+  <p id="loading" role="status">Opening the 1995 archive…</p>
+  <noscript>Enable JavaScript to explore. On July 1 the <a href="https://api.weather.gc.ca/collections/climate-daily/items/1108447.1995.7.1?f=json">Vancouver airport high</a> was 24.6 °C. Bryan Adams led the <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=5120&amp;app=rpm">June 26 RPM singles chart</a>.</noscript>
+  <section id="desk" hidden aria-label="Your Canadian desk">
+    <div id="controls" class="panel">
+      <label>Day in 1995<input type="date" id="date" min="1995-01-01" max="1995-12-31" required></label>
+      <div class="time">
+        <button id="prev" aria-label="Previous week">−7 days</button>
+        <button id="next" aria-label="Next week">+7 days</button>
+        <button id="random">Random Saturday</button>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+      <label>Weather station<select id="station"></select></label>
+      <button id="reset">Reset</button>
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <div class="status">
+      <strong id="today" role="status"></strong>
+      <span><button id="copy">Copy desk link</button> <a id="bookmark">Open link</a> <button id="print">Print</button></span>
+    </div>
+    <span role="status" id="feedback"></span>
+    <div class="grid">
+      <section class="panel" id="charts">
+        <h2>RPM Singles <small>Canada</small></h2>
+        <div class="inside">
+          <svg class="tape" viewBox="0 0 272 116" aria-hidden="true">
+            <path fill="#171632" d="M4 0h264l4 4v108l-4 4H4l-4-4V4z"/>
+            <path fill="#fff3cd" d="M10 8h252v79H10z"/>
+            <path fill="#ff765c" d="M10 38h252v16H10z"/>
+            <path fill="#e4477f" d="M10 54h252v16H10z"/>
+            <path fill="#7a59da" d="M10 70h252v14H10z"/>
+            <path fill="#151433" d="M21 14h25v18H21zm25 26h178v35H46z"/>
+            <path fill="#ffe8ae" d="M58 18h174v2H58zm0 7h174v2H58z"/>
+            <path fill="#80e7c9" d="M100 50h72v16h-72z"/>
+            <path fill="#3a3257" d="M43 114l9-21h168l9 21zM100 50h14v16h-14zM140 50h32v16h-32z"/>
+            <g stroke="#fff3cd" stroke-width="7" stroke-dasharray="6 4" fill="none">
+              <circle cx="68" cy="58" r="10"/><circle cx="202" cy="58" r="10"/>
+            </g>
+            <g fill="#14132e"><circle cx="67" cy="105" r="4"/><circle cx="203" cy="105" r="4"/></g>
+            <g font-family="monospace" font-weight="bold"><text x="28" y="29" fill="#fff3cd" font-size="16">A</text><text x="58" y="30" font-size="19" fill="#151433" id="tapedate"></text></g>
+          </svg>
+          <div class="track">
+            <b aria-label="Number one">#1</b>
+            <div><h3 id="song"></h3><p id="artist"></p></div>
+          </div>
+          <div class="links"><a id="archive"></a> <a id="chartlink">Chart Time Machine →</a></div>
+        </div>
+      </section>
+      <section class="panel" id="weather">
+        <h2>Weather log <small>Local day</small></h2>
+        <div class="inside">
+          <strong id="place"></strong>
+          <div class="temps" aria-live="polite">
+            <div>High <b id="high"></b></div>
+            <div>Low <b id="low"></b></div>
+            <div>Precip. <b id="precip"></b></div>
+          </div>
+          <p class="fine">Pick a day · Daily highs in °C</p>
+          <div id="week"></div>
+          <div class="links"><a id="original">ECCC record ↗</a><button id="peak">Highest in 1995</button></div>
+        </div>
+      </section>
+      <section class="panel" id="groceries">
+        <h2>Corner store <small>CAD</small></h2>
+        <div class="inside">
+          <div class="add">
+            <label>Add a package<select id="product"></select></label><button id="add">Add</button>
+          </div>
+          <div class="paper">
+            <h3 id="month"></h3>
+            <div>Canadian average prices</div>
+            <div id="receipt"></div>
+            <div role="status">
+              <strong>Total <span id="total"></span></strong>
+              <strong id="change"></strong>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+          <div class="links"><button id="empty">Clear receipt</button><button id="refill">Sample basket</button></div>
+          <p class="fine">One of each selected package. Choose a name for the original table.</p>
+          <a id="basketlink">Compare in Yesterday’s Groceries →</a>
+        </div>
+      </section>
+      <section class="panel" id="transfer">
+        <h2>Dial-up download <small>Simulation</small></h2>
+        <div class="inside">
+          <div class="files" id="files"></div>
+          <div class="modem">
+            <label>File size (kB)<input id="size" type="number" min="1" step="1" required></label>
+            <label>Modem (kbit/s)<select id="rate"></select></label>
+            <div class="screen" role="status"><small>Ideal transfer time</small><strong id="timer"></strong></div>
+          </div>
+          <p id="math"></p>
+          <div class="links">
+            <a href="https://coolcode.ca/slowweb/">Try a postcard in Slow Web →</a>
+            <a href="#method">How we timed it</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="sources">
+    <h2>What goes into this desk?</h2>
+    <p id="edition"></p>
+    <p>Desk links include your date, station, basket and transfer settings after the #. Nothing you enter is uploaded or saved by the tool. The chart link carries the date and the grocery link carries the month and products. Open links only if you want to share those selections with the destination.</p>
+    <details><summary>Daily weather observations</summary>
+      <p id="sourceplace"></p>
+      <p><a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">Environment and Climate Change Canada</a> reports station highs and lows and total precipitation in millimetres of water including melted snow. These are observations at one station. Names and province codes use today’s labels. Use the record link above to check the climate ID and local date.</p>
+      <p>“Trace” means a reported trace. Dashes mean missing, flagged or estimated readings. Highest selects the first date with the greatest unflagged daily high in the saved year. The graph scales to the displayed highs, with the selected date in gold. In the JSON download each station’s days start on January 1. Rows give high, low and precipitation in that order.</p>
+      <p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+    </details>
+    <details><summary>Weekly national singles chart</summary>
+      <p>The most recent RPM listing on or before your date supplies the number one. Holiday entries can share an issue. We link to a <a href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/rpm.html">Library and Archives Canada</a> record where dates match. A match alone does not verify the printed credit. January 1 uses the December 26, 1994 listing.</p>
+      <p>Chart rows selected from <a href="https://github.com/jsdyer/charttimemachine">Chart Time Machine</a>, adapted from Wikipedia contributors’ Canadian singles lists for <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1994_(Canada)">1994</a> and <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">1995</a> with <a href="https://github.com/cdrini/rpmd">RPMD</a> item matches. Chart data shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </details>
+    <details><summary>Monthly grocery prices</summary>
+      <p>The simulated receipt adds package prices in cents. Its $10 budget is illustrative. National monthly averages can differ from one store’s prices. Changing the station only affects weather.</p>
+      <p>Adapted from Statistics Canada, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201">Table 18-10-0002-01</a>, released March 16, 2022, under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. Use the vector numbers on the receipt, Canada and the displayed month to locate rows in the <a href="https://www150.statcan.gc.ca/n1/tbl/csv/18100002-eng.zip">full table (ZIP)</a>. This adaptation carries no endorsement from Statistics Canada.</p>
+    </details>
+    <div id="method"><h3>How we timed it</h3>
+      <p>One decimal kB is 1,000 bytes. Multiply by eight for bits and divide by bits per second. The timer rounds up to the next whole second for a transfer at the nominal rate. It ignores connection time, overhead, compression and retries. No file moves. File sizes are examples.</p>
+      <p>Rates are international standards available by 1995. See ITU-T <a href="https://www.itu.int/rec/T-REC-V.32bis/">V.32bis (1991)</a> and <a href="https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=2756">V.34 (1994)</a>.</p>
+    </div>
+  </section>
+  <!-- common-use-links -->
+</main>
+<footer><span>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Code and instructions</a></span>{{ISSUE_LINK}}</footer>
+</body></html>
