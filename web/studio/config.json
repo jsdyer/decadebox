@@ -1,0 +1,31 @@
+{
+  "desk": "desk-2026-12-18.json",
+  "scores": "studio/games-2026-12-19.json",
+  "voice": "studio/line95",
+  "opening": "1995-07-23",
+  "station": "6158350",
+  "quick": ["1995-01-01","1995-07-01","1995-09-10","1995-12-25"],
+  "clubs": {
+    "TOR":"Toronto Blue Jays","MON":"Montréal Expos","BOS":"Boston","KCA":"Kansas City","CIN":"Cincinnati","FLO":"Florida","NYA":"New York Yankees","CHA":"Chicago White Sox","CAL":"California","BAL":"Baltimore","PHI":"Philadelphia","OAK":"Oakland","LAN":"Los Angeles Dodgers","MIN":"Minnesota","SLN":"St. Louis","NYN":"New York Mets","CHN":"Chicago Cubs","CLE":"Cleveland","MIL":"Milwaukee","SEA":"Seattle","TEX":"Texas","SDN":"San Diego","SFN":"San Francisco","ATL":"Atlanta","DET":"Detroit","COL":"Colorado","PIT":"Pittsburgh","HOU":"Houston"
+  },
+  "tapes": [
+    {"name":"Tape A","label":"Sunday at home","team":"TOR","station":"6158350","clues":[
+      ["TV sports","The Blue Jays lost 6–4.",{"runs":4,"against":6}],
+      ["Radio","The Rembrandts lead Canada’s RPM singles chart.",{"artist":"The Rembrandts"}],
+      ["Kitchen table","Someone says it’s Sunday.",{"day":0}],
+      ["Evening news","Toronto reached 28.1°C today.",{"high":28.1}]
+    ]},
+    {"name":"Tape B","label":"Two days at SkyDome","team":"TOR","station":"6158350","clues":[
+      ["Scoreboard","The Jays lost 5–2.",{"runs":2,"against":5}],
+      ["Countdown","Tom Cochrane has the number one single.",{"artist":"Tom Cochrane"}],
+      ["Stands","Detroit visited Toronto for a day game.",{"opponent":"DET","venue":"home","light":"D"}],
+      ["Weather","The Toronto high was below 16°C.",{"below":16}]
+    ]},
+    {"name":"Tape C","label":"Un été à Montréal","team":"MON","station":"7025250","clues":[
+      ["Ball game","The Expos won 3–2.",{"runs":3,"against":2}],
+      ["Ticket stub","It was a home game in Montréal.",{"venue":"home"}],
+      ["Day planner","The calendar is open to Wednesday.",{"day":3}],
+      ["Airport report","Trudeau airport was dry and the high topped 25°C.",{"dry":true,"above":25}]
+    ]}
+  ]
+}

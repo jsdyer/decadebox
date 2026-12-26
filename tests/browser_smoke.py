@@ -103,6 +103,42 @@ def main():
                     p.locator('#warning').wait_for()
                     p.emulate_media(media='print')
                     assert p.locator('#receipt').is_visible() and not p.locator('#controls').is_visible()
+                    p.emulate_media(media='screen')
+                    p.goto(url+'date-the-tape/')
+                    p.locator('#studio').wait_for()
+                    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    p.click('#more')
+                    assert p.locator('#matches article').count()==18
+                    p.locator('#tabs button').last.click()
+                    p.select_option('#month','2')
+                    assert p.locator('#matrix .yes').count()==28
+                    p.locator('#tabs button').first.click()
+                    for j,count in enumerate((6,2,2,1)):
+                        p.locator('.clue').nth(j).click()
+                        assert p.locator('#matrix .yes,#matrix .last').count()==count
+                    with p.expect_download() as csv:
+                        p.click('#export')
+                    assert '1995-07-23' in csv.value.path().read_text()
+                    p.click('#solution a')
+                    p.locator('#studio').wait_for()
+                    assert p.input_value('#digits')=='072395'
+                    assert p.input_value('#station')=='6158350'
+                    p.click('#call')
+                    p.wait_for_function('document.getElementById("voice").duration > 5')
+                    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    with p.expect_download() as wav:
+                        p.click('#save')
+                    assert wav.value.path().read_bytes()[:4]==b'RIFF'
+                    p.fill('#digits','022995')
+                    p.click('#call')
+                    assert 'real 1995 date' in p.inner_text('#line')
+                    p.click('#clear')
+                    for d in '070195':
+                        p.locator('#wheel button').filter(has_text=d).click()
+                    assert p.input_value('#date')=='1995-07-01'
+                    p.wait_for_function('document.getElementById("voice").duration > 5')
+                    p.click('#hang')
+                    assert not p.is_visible('#voice')
                     assert not errors,errors
                     p.close()
                     print('Browser verified at width',w)

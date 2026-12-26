@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="{{DESCRIPTION}}">
+<title>Date a 1995 home movie with baseball, songs and weather · {{TITLE}} · CoolCode</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../studio/studio.css">
+<script type="module" src="../studio/tape.mjs"></script>
+{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}" class="tape">
+<a class="skip" href="#studio">Skip to controls</a>
+<header><nav><a href="../">← Decade Box</a> <a href="https://coolcode.ca/">CoolCode.ca</a></nav><a href="../dial-a-day/">Dial a Day →</a></header>
+<main><div class="hero"><div><strong class="kicker">Canada · 1995 &nbsp; / &nbsp; What day was this filmed?</strong>
+<h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div><svg viewBox="0 0 410 212" role="img" aria-label="A 1995 videotape with a handwritten label">
+<defs><pattern id="rib" width="5" height="9" patternUnits="userSpaceOnUse"><path d="M0 0V9" stroke="#465779" stroke-width="2"/></pattern><g id="spool"><circle r="37" fill="#121726" stroke="#697890" stroke-width="2"/><circle r="22" fill="#c0c6bc"/><circle r="14" fill="#182642" stroke="#fff9e7" stroke-width="7" stroke-dasharray="9 4"/><circle r="6" fill="#f6f1df"/></g></defs>
+<rect x="14" y="15" width="382" height="186" rx="9" fill="#aea385"/><rect x="10" y="8" width="382" height="186" rx="9" fill="#182642"/><path d="M10 36H392M10 170H392" stroke="#566478" stroke-width="2"/>
+<rect x="23" y="47" width="354" height="111" fill="url(#rib)"/><use href="#spool" x="75" y="103"/><use href="#spool" x="325" y="103"/>
+<rect x="125" y="47" width="150" height="110" rx="4" fill="#fff9e8"/><path d="M126 63H274" stroke="#d24e2c" stroke-width="9"/><path d="M126 72H274" stroke="#ecb34b" stroke-width="5"/><path d="M135 119H265M135 142H265" stroke="#9dbaa9"/>
+<text id="tag" x="199" y="109" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="23" fill="#172a52">Tape A</text><text id="stamp" x="200" y="138" text-anchor="middle" font-size="15" font-family="monospace" fill="#ba3529">?? / ??</text><text x="26" y="27" fill="#eceddd" font-family="monospace" font-size="11">▶ PLAY</text><text x="311" y="185" fill="#eceddd" font-family="monospace" font-size="12">T-120</text></svg></div>
+<p role="status" id="loading">Opening the 1995 archive…</p>
+<section id="studio" hidden aria-label="Clue desk">
+<div class="row toolbar"><div id="tabs" class="buttons" role="group" aria-label="Choose your tape"></div><button id="reset">Reset clues</button></div>
+<div class="panels">
+<div><h2 id="subject"></h2><p class="hint" id="help">Try the clues in order. The tapes are imaginary. The records are real.</p>
+<div id="clues"></div>
+<div id="custom" hidden>
+<div class="fields">
+<label>Month<select id="month"></select></label><label>Weekday<select id="day"></select></label>
+<label>Ball club<select id="team"></select></label><label>Opponent<select id="opponent"></select></label>
+<label>Team runs<input id="runs" type="number" min="0" max="99" placeholder="Any"></label><label>Opponent runs<input id="against" type="number" min="0" max="99" placeholder="Any"></label>
+<label>Venue<select id="venue"><option value="">Either</option><option value="home">Home</option><option value="away">Away</option></select></label>
+<label>Game time<select id="light"><option value="">Either</option><option value="D">Day</option><option value="N">Night</option></select></label>
+</div><label>Number one single<select id="song"></select></label>
+<label>Weather station<select id="station"></select></label>
+<div class="fields"><label>Daily high °C<input id="high" type="number" step="0.1" placeholder="Any"></label><label>Allow ± °C<select id="tolerance"><option>0</option><option>0.5</option><option>1</option><option>2</option><option>5</option></select></label></div>
+</div></div>
+<div class="board"><div class="row"><h2 id="count" aria-live="polite"></h2><span class="kicker">1995</span></div><p id="result" role="status"></p>
+<div id="matrix" aria-hidden="true"></div><p class="hint" id="legend"></p>
+<div id="solution"></div></div>
+</div>
+<div class="row"><h2 id="heading">Matches</h2><button id="export">Save dates as CSV</button></div>
+<div id="matches"></div><button id="more">Show more dates</button>
+<p class="hint">A date that fits is a lead. A replay, forecast or late-night recap can point to the wrong day. Only use a song if it was announced as the current chart leader. Station highs refer to the whole day.</p>
+<p class="hint">Clues stay in this tab. No video is required. The links below each result open that date or game.</p>
+</section>
+<details class="sources"><summary>How to read the records and sources</summary>
+<p id="edition"></p>
+<p>Dates are local calendar days. The weather comes from daily observations at the selected <a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">Environment and Climate Change Canada</a> station. Gaps include missing, estimated and flagged values. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+<p>We use the latest RPM listing on or before each date. A combined issue can cover multiple weeks. See <a href="/charttimemachine/">Chart Time Machine</a> and <a href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/rpm.html">Library and Archives Canada</a>. Adapted chart credits from Wikipedia contributors’ <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1994_(Canada)">1994</a> and <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">1995</a> lists are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p><a href="/ballparkdiary/">Ballpark Diary</a> supplies the regular season for Toronto and Montréal. The visiting team comes first in each score. Doubleheaders have two entries. <span id="rights"></span></p>
+<p><a href="../#sources">See the desk sources</a> · <a href="../studio/games-2026-12-19.json">Game records</a></p></details></main>
+<footer><a href="/topics/make-and-test/">Make &amp; Test</a><a href="{{SOURCE_URL}}">Source on GitHub</a>{{ISSUE_LINK}}<span>By Jeffrey Dyer</span></footer>
+</body></html>

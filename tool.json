@@ -1,7 +1,7 @@
 {
   "id": "decadebox",
   "title": "Decade Box",
-  "description": "Pick a day in 1995. Check the weather and Canada’s number one song, spend $10 on groceries and time a dial-up download.",
+  "description": "Pick a day in 1995. Hear its weather, chart leader and baseball scores, date a home movie, price groceries or try dial-up.",
   "category": "media",
   "tags": [
     "1995",
@@ -15,7 +15,14 @@
     "modems",
     "dial-up internet",
     "Vancouver",
-    "Halifax"
+    "Halifax",
+    "Date the Tape",
+    "Dial a Day",
+    "Blue Jays",
+    "Expos",
+    "rotary telephone",
+    "home movies",
+    "Raspberry Pi"
   ],
   "icon": "cassette-tape",
   "url": "/decadebox/",
@@ -24,6 +31,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Saved 1995 station observations, Canadian food prices and RPM number ones accompany a dial-up time estimate."
+    "detail": "Dated 1995 temperatures, monthly prices, RPM singles and Blue Jays and Expos scores power a desk, a phone and three video mysteries."
   }
 }

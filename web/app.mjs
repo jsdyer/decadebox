@@ -37,6 +37,7 @@ function start([cfg,data]) {
     $('bookmark').href = urls.bookmark;
     $('chartlink').href = urls.charts;
     $('basketlink').href = urls.groceries;
+    $('listen').href='./dial-a-day/#'+new URLSearchParams({date:state.date,station:state.station});
     $('original').href = urls.weather;
     $('feedback').textContent = '';
   }

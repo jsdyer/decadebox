@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="{{DESCRIPTION}}">
+<title>Hear a Canadian day in 1995 on a rotary phone · {{TITLE}} · CoolCode</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../studio/studio.css">
+<script type="module" src="../studio/dial.mjs"></script>
+{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}" class="dial">
+<a class="skip" href="#studio">Skip to controls</a>
+<header><nav><a href="../">← Decade Box</a> <a href="https://coolcode.ca/">CoolCode.ca</a></nav><a href="../date-the-tape/">Date the Tape →</a></header>
+<main><div class="hero"><div><strong class="kicker">Canada · 1995 &nbsp; / &nbsp; What did your birthday sound like?</strong>
+<h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div></div>
+<p id="loading" role="status">Opening the 1995 phone book…</p>
+<section id="studio" hidden aria-label="Telephone exchange">
+<div class="panels">
+<div class="booth">
+<div class="row"><label for="digits">Month · Day · 95</label><button class="small" id="clear">Clear</button></div>
+<div class="entry"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="digits" autocomplete="off" placeholder="MMDD95"><button id="back" aria-label="Delete last digit">⌫</button></div>
+<div id="dial" role="group" aria-label="Rotary telephone digits"><div class="wheel" id="wheel"></div><div class="hub"><b>95</b><span>CANADA</span></div><span class="stopper"></span></div>
+<div class="row"><button id="call">☎ Call date</button><button id="hang">Hang up</button></div>
+<p id="line" role="status">Tap Call date, or dial six digits.</p>
+</div>
+<div class="paper">
+<div class="row"><span class="kicker">Line 95 &nbsp; / &nbsp; Bulletin</span><span id="locality"></span></div>
+<div class="fields"><label>Pick a date<input type="date" id="date" min="1995-01-01" max="1995-12-31"></label><label>Station<select id="station"></select></label></div>
+<div class="buttons" id="quick"></div>
+<h2 id="dateTitle"></h2>
+<div id="script"></div>
+<audio id="voice" controls hidden preload="none" aria-label="Telephone bulletin"></audio>
+<div class="buttons"><button id="save">Save WAV</button><button id="text">Transcript</button><a id="daylink">Day link</a></div>
+<div id="records"></div>
+<p class="hint">The synthetic voice reads the chart credit and final scores. The high is for the selected station. Your first call loads a 2 MB voice file from CoolCode.</p>
+</div></div>
+<div class="extras">
+<details><summary>Add a family voice memo to this day</summary>
+<p>Choose a short recording. It plays after the bulletin for this date, at any station. It stays in this tab and is excluded from the WAV and link.</p>
+<label id="forDate" for="memo">Recording</label><input type="file" id="memo" accept="audio/*">
+<div class="row"><span id="fileName"></span><button id="forget">Remove</button></div>
+<audio controls hidden id="clip" aria-label="Family recording"></audio></details>
+<details><summary>Run a telephone exhibit on a Raspberry Pi</summary>
+<p>Use a USB keypad or a rotary dial adapter that types digits. The offline player accepts the same month, day and 95. Give each birthday a recording in your own folder and let visitors dial it. You can render a WAV on a laptop first.</p>
+<a href="https://github.com/jsdyer/decadebox/tree/main/phone">Get the Python player and setup instructions →</a></details></div>
+<p class="hint">The dial turns when you tap a digit. You can type all six digits instead. For July 23, enter 072395. Your selections stay in the tab unless you share a day link.</p>
+</section>
+<details class="sources"><summary>How to read the records and sources</summary>
+<p id="edition"></p>
+<p>Dates are local calendar days. The weather comes from daily observations at the selected <a href="https://api.weather.gc.ca/collections/climate-daily?lang=en">Environment and Climate Change Canada</a> station. Gaps include missing, estimated and flagged values. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+<p>We use the latest RPM listing on or before each date. A combined issue can cover multiple weeks. See <a href="/charttimemachine/">Chart Time Machine</a> and <a href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/rpm.html">Library and Archives Canada</a>. Adapted chart credits from Wikipedia contributors’ <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1994_(Canada)">1994</a> and <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">1995</a> lists are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p><a href="/ballparkdiary/">Ballpark Diary</a> supplies the regular season for Toronto and Montréal. The visiting team comes first in each score. Doubleheaders have two entries. <span id="rights"></span></p>
+<p><a href="../#sources">See the desk sources</a> · <a href="../studio/games-2026-12-19.json">Game records</a></p></details></main>
+<footer><a href="/topics/make-and-test/">Make &amp; Test</a><a href="{{SOURCE_URL}}">Source on GitHub</a>{{ISSUE_LINK}}<span>By Jeffrey Dyer</span></footer>
+</body></html>

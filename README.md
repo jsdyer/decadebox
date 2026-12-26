@@ -3,7 +3,7 @@
 By Jeffrey Dyer · [Explore a Canadian day in 1995](https://coolcode.ca/decadebox/)
 
 <!-- coolcode:guide -->
-On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The sample grocery basket still costs $5.59 because prices are monthly national averages.
+On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news.
 <!-- /coolcode:guide -->
 
 ## Try the desk
@@ -12,6 +12,20 @@ On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 
 - [The following Saturday](https://coolcode.ca/decadebox/#date=1995-07-08&station=8202250) draws its single from the July 3 RPM listing. Open the source record or follow the date into [Chart Time Machine](https://coolcode.ca/charttimemachine/#date=1995-07-08).
 - Start with $10. One litre of homogenized milk, a 675 g loaf, a dozen eggs and a kilogram of bananas total $1.32 + $1.24 + $1.60 + $1.43 in July. Add or remove individual products. Compare that basket with December in [Yesterday’s Groceries](https://coolcode.ca/yesterdaysgroceries/#s=survey&p=1995-07&c=1995-12&q=v735169.1,v735175.1,v735174.1,v735182.1). December desks compare with January.
 - [A 1,440 kB demo at 14.4 kbit/s](https://coolcode.ca/decadebox/#kb=1440&bps=14400) takes an ideal 800 seconds. Switch to 28.8 kbit/s to halve the time. No file is transferred.
+
+## Two ways to explore the same date
+
+- [Date the Tape](https://coolcode.ca/decadebox/date-the-tape/) starts with three fictional home movies. In Tape A, six games match the score. The radio cuts that to two. Both were Sundays, so use the temperature to separate them. Under **My clues**, change the club, opponent, station or temperature tolerance and export candidate days. Unobserved weather is reported separately when it matters. The page never reads a video.
+- [Dial a Day](https://coolcode.ca/decadebox/dial-a-day/) takes six digits in MMDD95 order. Dial 072395 to hear the Toronto high, chart credit and both final scores. Pick another station or jump from a matching tape. The synthetic voice plays from local phrases, with no music or historical broadcasts. An optional recording plays after a date’s bulletin in this tab. It stays on the device and is omitted from saved WAVs, transcripts and links.
+- For an offline exhibit, follow the [phone player guide](phone/README.md). Try `python3 phone/dial.py 072395 --out july23.wav` before connecting a keypad.
+
+Edit [the studio settings](web/studio/config.json) to change the opening day, station, presets, mysteries or edition paths. Use the same climate IDs as the desk. Each clue pairs a caption with its filter. Check the resulting candidate counts in `tests/studio.test.mjs` after changing the stories.
+
+**Baseball.** The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+
+The [Ballpark Diary snapshot](https://github.com/jsdyer/ballparkdiary/blob/691b9f9ea3043c7213a0faca6d3ebe8064bb3087/web/games.json) supplies 144 regular-season games per Canadian team, including separate entries for doubleheaders. Download that file as games.json and run `python3 scripts/scorebook.py games.json web/studio/games-YYYY-MM-DD.json` with a fresh destination named for the capture. Update the scores path, page source links and tests together. Review club labels and compare known scores with Ballpark Diary before publishing.
+
+**Telephone audio.** The supplied phrases use the CMU Flite SLT voice via FFmpeg. To refresh after a station, song or team change, run `python3 scripts/voice.py web/studio/line95-v2` with an FFmpeg build containing the flite filter. Point the voice setting to `studio/line95-v2`, keep both the cue JSON and WAV and run the tests below. No speech service, voice installation or FFmpeg is needed to use the pages.
 
 ## Edition and evidence
 
