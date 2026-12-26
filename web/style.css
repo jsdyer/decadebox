@@ -157,3 +157,4 @@ h3 {line-height:1.2;font-size:1.15rem}
 .activities a+a{background:var(--mint)}
 .activities b{display:block;font:800 1.12rem var(--mono)}
 .activities a:hover b{text-decoration:underline}
+@media print{.activities{display:none}}
