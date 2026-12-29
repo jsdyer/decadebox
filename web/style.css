@@ -155,6 +155,14 @@ h3 {line-height:1.2;font-size:1.15rem}
 .activities{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 20px}
 .activities a{flex:1 1 320px;padding:10px;background:#ffe4a7;color:var(--ink);box-shadow:3px 3px var(--ink);text-decoration:none}
 .activities a+a{background:var(--mint)}
+.activities #retro-store{background:var(--peach)}
 .activities b{display:block;font:800 1.12rem var(--mono)}
 .activities a:hover b{text-decoration:underline}
+@media screen and (max-width:680px){
+  body:has(cc-finder) > header > a{display:none}
+  .activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.88rem}
+  .activities a{padding:8px}
+  .activities b{font-size:clamp(.86rem,4vw,1.06rem)}
+  .activities #retro-store{grid-column:1/-1}
+}
 @media print{.activities{display:none}}

@@ -1,7 +1,7 @@
 {
   "id": "decadebox",
   "title": "Decade Box",
-  "description": "Pick a day in 1995. Hear its weather, chart leader and baseball scores, date a home movie, price groceries or try dial-up.",
+  "description": "Pick a day in 1995 for songs, weather, groceries and baseball. Date a home movie, try dial-up or shop a 1983 computer ad.",
   "category": "media",
   "tags": [
     "1995",
@@ -22,7 +22,20 @@
     "Expos",
     "rotary telephone",
     "home movies",
-    "Raspberry Pi"
+    "Raspberry Pi",
+    "Retro Computer Store",
+    "retrocomputerstore",
+    "retro",
+    "computers",
+    "Commodore",
+    "Apple",
+    "IBM",
+    "history",
+    "hardware",
+    "inflation",
+    "Radio Shack",
+    "TRS-80",
+    "price quiz"
   ],
   "icon": "cassette-tape",
   "url": "/decadebox/",
@@ -31,6 +44,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Dated 1995 temperatures, monthly prices, RPM singles and Blue Jays and Expos scores power a desk, a phone and three video mysteries."
+    "detail": "Dated 1995 temperatures, monthly prices, RPM singles and Blue Jays and Expos scores power a desk, a phone and three video mysteries. The Retro Computer Store compares period ads and manufacturer prices with Canadian and US inflation data."
   }
 }

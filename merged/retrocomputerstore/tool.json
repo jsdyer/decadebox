@@ -1,0 +1,29 @@
+{
+  "id": "retrocomputerstore",
+  "title": "Retro Computer Store",
+  "description": "Compare the cost of a second drive and a second computer in a 1983 Canadian ad. Shop vintage computers and adjust your order for inflation.",
+  "category": "projects",
+  "tags": [
+    "retro",
+    "computers",
+    "Commodore",
+    "Apple",
+    "IBM",
+    "history",
+    "nostalgia",
+    "hardware",
+    "inflation",
+    "Radio Shack",
+    "TRS-80",
+    "price quiz"
+  ],
+  "icon": "library-big",
+  "url": "/retrocomputerstore/",
+  "source": "https://github.com/jsdyer/retrocomputerstore",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Period newspaper ads, manufacturer and museum prices, Statistics Canada and US Bureau of Labor Statistics CPI."
+  }
+}

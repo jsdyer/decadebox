@@ -3,7 +3,7 @@
 By Jeffrey Dyer · [Explore a Canadian day in 1995](https://coolcode.ca/decadebox/)
 
 <!-- coolcode:guide -->
-On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news.
+On July 1, 1995, Vancouver airport reached 24.6 °C and Halifax airport reached 16.0 °C. Switch stations, then jump a week to see Rod Stewart take over from Bryan Adams. The $5.59 basket uses monthly national averages. Try Date the Tape with just a baseball score, then dial the winning date to hear the news. Step back to a 1983 Radio Shack flyer in the Retro Computer Store. Would you buy a second drive or a second computer?
 <!-- /coolcode:guide -->
 
 ## Try the desk
@@ -65,3 +65,14 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Commit reviewed changes to main and publish with the repository’s GitHub Pages workflow. Check the live desk, station record and outgoing chart and basket links. Follow the [CoolCode release procedure](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for the catalogue record, guide, edition URL, operations, Worker and live checks.
+
+## Retro Computer Store section
+
+[Open Retro Computer Store](https://coolcode.ca/decadebox/retrocomputerstore/) · [Source, inputs and refresh instructions](merged/retrocomputerstore/README.md) · [Original revision](https://github.com/jsdyer/retrocomputerstore/tree/e515dc9746064fffaf5ab0e3ba1693681a6fa2fd)
+
+Maintain this section in `merged/retrocomputerstore/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/retrocomputerstore/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Decade Box can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/retrocomputerstore && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -146,6 +148,10 @@ def build(root=ROOT):
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
+        if root == ROOT and tool["id"] == "decadebox":
+            section = root / "merged/retrocomputerstore"
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+            shutil.copytree(section / "dist", stage / "retrocomputerstore")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

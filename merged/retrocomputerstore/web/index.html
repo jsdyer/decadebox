@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Vintage computer prices and inflation calculator | Retro Computer Store · CoolCode</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./dilemma.css">
+<link rel="modulepreload" href="./common.mjs">
+<link rel="modulepreload" href="./model.mjs">
+<link rel="modulepreload" href="./dilemma.mjs?v=2">
+<script type="module" src="./app.mjs?v=2"></script>{{VISIT_COUNTER}}
+<!-- catalogue-data -->
+</head><body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="33" height="33" alt="">CoolCode.ca</a></header>
+<main id="main">
+<a id="parent-tool" href="/decadebox/">← Decade Box</a>
+<section id="dilemma" hidden aria-labelledby="dilemma-result">
+  <script>
+    // Paint the illustrated question on entry, even while modules are in flight.
+    // Existing bookmarks for a shop selection still start directly in the store.
+    if (!location.hash || new URLSearchParams(location.hash.slice(1)).get("dilemma") === "1983") {
+      document.getElementById("dilemma").hidden = false;
+    }
+  </script>
+  <div class="tape">
+    <span>Radio Shack · 1983 · CAD</span>
+    <a href="#store">Shop ↓</a>
+  </div>
+  <div class="splash">
+    <div class="headline">
+      <strong id="dilemma-guess" hidden></strong>
+      <h2 id="dilemma-result" aria-live="polite" tabindex="-1">Which extra cost more?</h2>
+      <p id="dilemma-base">Start with a TRS-80 Model 4 with one drive.</p>
+    </div>
+    <div class="ad">
+      <div class="pick-side">
+        <img src="./model4.svg" width="320" height="216" alt="Two-drive Model 4 with one drive highlighted">
+        <b><button class="ad-model" id="see-drive">Second drive</button></b><span>64K Model 4</span>
+        <div class="ticket" hidden><strong id="drive-extra"></strong><span id="drive-total"></span></div>
+      </div>
+      <div class="pick-side">
+        <img src="./colour.svg" width="320" height="216" alt="A separate keyboard computer">
+        <b><button class="ad-model" id="see-colour">Colour Computer</button></b><span id="colour-edition">16K Extended</span>
+        <div class="ticket" hidden><strong id="colour-extra"></strong><span id="colour-total"></span></div>
+      </div>
+    </div>
+    <div class="decision">
+      <div id="dilemma-picks" role="group" aria-label="Which extra cost more?">
+        <button>2nd drive</button><button>2nd computer</button><button>A tie</button>
+      </div>
+      <label id="switch-colour" hidden>Swap computer<select id="colour-choice"></select></label>
+      <div class="ad-tools">
+        <a id="scan" target="_blank" rel="noopener">1983 ad (PDF) ↗</a>
+        <button id="dilemma-retry" class="plain" hidden>Retry</button>
+        <button id="dilemma-copy" class="plain">Copy link</button>
+      </div>
+      <details id="proof">
+        <summary>How the two orders work</summary>
+        <p>Both start with a one-drive 64K Model 4. One order upgrades it to two drives. The other keeps one drive and adds a Colour Computer at the sale price. Tap a model to see its catalogue entry.</p>
+        <div id="models"></div>
+        <p>Radio Shack in <cite>The Pilot</cite>, Newfoundland, May 18, 1983. See PDF page 41, flyer page 7, in Memorial University’s collection. The Model 4 was advertised for May 30 and the sale ran through June 25.</p>
+        <p>Original Canadian prices before taxes. A TV for the Colour Computer was extra. The store below adjusts orders for inflation.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<script>
+  // Hold an early tap until the full-price comparison is ready to run.
+  (() => {
+    const panel = document.getElementById("dilemma");
+    if (panel.hidden) return;
+    const picks = panel.querySelectorAll("#dilemma-picks button");
+    for (const buttons of [picks, panel.querySelectorAll(".ad-model")]) {
+      buttons.forEach((button, index) => {
+        button.onclick = () => {
+          panel.dataset.pick = index;
+          picks.forEach((b, i) => b.setAttribute("aria-pressed", i === index));
+        };
+      });
+    }
+  })();
+</script>
+<div class="intro"><div class="kicker">✦ Computer department</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<div class="row store-nav">
+<a href="#sources">Sources &amp; method</a><a href="{{SOURCE_URL}}">GitHub ↗</a>
+<a hidden id="launch-dilemma" href="#dilemma=1983&amp;view=play">Play the 1983 price quiz</a>
+</div></div>
+
+<p id="loading" role="status">Loading the collection…</p><noscript>Enable JavaScript for the interactive controls. The sources and worked example are below.</noscript>
+<div id="work" hidden><div id="store" tabindex="-1" class="controls"><label>Search machines<input type="search" id="find" placeholder="Commodore, Apple, IBM…"></label><label>Original market<select id="market"><option value="USD">United States · USD</option><option value="CAD">Canada · CAD</option></select></label><label>Catalogue era<select id="era"></select></label><label>Price labels<select id="basis"><option value="then">Period price</option><option value="base">Adjusted price</option></select></label></div>
+<section class="flyer"><div><strong>From the Newfoundland papers</strong><br>Shop Canadian ads from 1983–85. The same 8K Model 100 went from C$1,099 to C$399.</div><div class="row"><button id="canada">Try The Bay’s C$149 VIC-20</button><button id="compare">Compare both Model 100 ads</button></div></section>
+<div class="row" id="picks"></div>
+<div class="split gap"><div><section id="feature" aria-live="polite"></section><div class="row gap"><h2 class="grow">On the shelf</h2><span id="count"></span></div><div id="shelf"></div></div>
+<aside class="panel cart"><div class="eyebrow">Your imaginary order</div><h2>At the counter</h2><p id="budgethint"></p><label>Spending limit<input id="budget" type="number" min="0" max="100000000" step="any" inputmode="decimal"></label><div id="bill" aria-live="polite"></div><button id="clear">Empty order</button><p class="sub gap">Mix machines from any year for fun. The counter puts everything in the same year’s dollars. Switching markets starts a separate order.</p></aside></div>
+<div class="actions"><button id="share">Copy link to this view</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
+<div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1995">Spend an evening in 1995 <span aria-hidden="true">→</span></a>
+</div>
+<!-- common-use-links -->
+<section id="sources"><h2>Sources and method</h2><p>Browse a selection of documented prices. For example, the <a href="https://www.computerhistory.org/timeline/1982/">Computer History Museum</a> records US$595 for the Commodore 64. Choose a machine for its original reference and a link into Manual Shelf. Drawings are simplified and can show accessories sold separately.</p>
+<p>The year identifies the quoted model, announcement or museum entry. A machine may have appeared earlier in a different configuration. Prices vary by bundle. Approximate prices stay marked. These figures exclude extra taxes and accessories. They say nothing about resale value.</p>
+<p><strong>From the classifieds and flyers.</strong> The Canadian shelf includes local offers in four Newfoundland newspaper issues held by <a href="https://dai.mun.ca/">Memorial University</a>. The price source opens the full issue PDF at the ad. These are dated offers. Taxes, accessories sold separately and national availability are outside the comparison.</p><p>US prices use the <a href="https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems">Bureau of Labor Statistics CPI-U, CUUR0000SA0, M13</a>. The Canadian shelf uses published Canadian prices and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501">Statistics Canada all-items CPI, v41693271</a>, adapted under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. Each calculation uses the annual index for its own country. There is no currency conversion.</p>
+<p>Adjusted prices show general buying power in 2025 dollars. Each line rounds to cents before the counter adds it. The US 2025 CPI annual average reflects the months available to BLS. Your order is a simulation. No purchases are possible.</p>
+<p>Selections stay in this tab. A copied link includes your selection after the #. CoolCode counts aggregate visits. Source links open the publisher’s site.</p></section>
+<nav class="row gap" aria-label="Related tools"><a href="/manualshelf/">Browse old manuals</a><a href="/priceatlas/yesterdaysgroceries/">Shop for historical groceries</a></nav></main>
+<footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><a href="{{SOURCE_URL}}/web/data">Data files on GitHub</a>{{ISSUE_LINK}}</footer></body></html>

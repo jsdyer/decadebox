@@ -1,0 +1,22 @@
+{
+  "example": "c64",
+  "currency": "USD",
+  "budget": 2500,
+  "base": 2025,
+  "picks": [
+    "c64",
+    "mac",
+    "amiga",
+    "bondi",
+    "mini",
+    "vic-ca",
+    "coco",
+    "m83",
+    "cc2"
+  ],
+  "colourComputers": [
+    "coco-e",
+    "coco",
+    "coco32"
+  ]
+}

@@ -1,0 +1,563 @@
+[
+  {
+    "id": "kenbak",
+    "name": "Kenbak-1",
+    "year": 1971,
+    "shape": "panel",
+    "note": "An early teaching computer with 256 bytes of memory. Switches and lights served as the interface.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        750,
+        "https://www.computerhistory.org/timeline/1971/#169ebbe2ad45559efbc6eb35720a58a7"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "altair",
+    "name": "MITS Altair 8800",
+    "year": 1975,
+    "shape": "panel",
+    "note": "The kit price here includes the case. The museum also records a $297 version. Assembly was part of the experience.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        395,
+        "https://www.computerhistory.org/timeline/1975/#169ebbe2ad45559efbc6eb35720f5e0c"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "trs",
+    "name": "Radio Shack TRS-80",
+    "year": 1977,
+    "shape": "crt",
+    "note": "The original Z80 desktop put a computer on the shelves of a neighbourhood electronics chain.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        599.95,
+        "https://www.computerhistory.org/timeline/1977/#169ebbe2ad45559efbc6eb3572042285"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "osborne",
+    "name": "Osborne 1",
+    "year": 1981,
+    "shape": "carry",
+    "note": "Two floppy drives flanked a five-inch screen. The bundled software came along for the ride, as did 24 pounds of hardware.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        1795,
+        "https://www.computerhistory.org/timeline/1981/#169ebbe2ad45559efbc6eb35720142df"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "ibm",
+    "name": "IBM PC 5150",
+    "year": 1981,
+    "shape": "crt",
+    "note": "The entry price bought 16 KB of memory and no disk drive. The illustration suggests a desk setup.",
+    "publisher": "IBM announcement, archived PDF p. 1",
+    "prices": {
+      "USD": [
+        1565,
+        "https://doshistory.exp-soft.de/doc/infos/pcpressibm5150.pdf#page=1"
+      ]
+    },
+    "approx": false,
+    "further": [
+      [
+        "IBM History",
+        "https://www.ibm.com/history/personal-computer"
+      ]
+    ]
+  },
+  {
+    "id": "c64",
+    "name": "Commodore 64",
+    "year": 1982,
+    "shape": "keys",
+    "note": "The keyboard housed the computer. Its 64 KB of RAM gave the machine its name. Bring a display.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        595,
+        "https://www.computerhistory.org/timeline/1982/#169ebbe2ad45559efbc6eb357202f394"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "iii",
+    "name": "TRS-80 Model III · 16K",
+    "year": 1983,
+    "shape": "crt",
+    "note": "Computers and Communications on West Street in Corner Brook suggested adding cassette programs to the family machine.",
+    "publisher": "The Western Star · April 15, 1983",
+    "prices": {
+      "CAD": [
+        999,
+        "https://dai.mun.ca/pdfs/westernstar/WesternStar19830415.pdf#page=8"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "iii-office",
+    "name": "TRS-80 Model III · business",
+    "year": 1983,
+    "shape": "crt",
+    "note": "The Corner Brook dealer advertised this business configuration beside its less expensive family model.",
+    "publisher": "The Western Star · April 15, 1983",
+    "prices": {
+      "CAD": [
+        2499,
+        "https://dai.mun.ca/pdfs/westernstar/WesternStar19830415.pdf#page=8"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "coco",
+    "name": "TRS-80 Colour Computer · 16K",
+    "year": 1983,
+    "shape": "keys",
+    "note": "Radio Shack’s standard 26-3004 used the household television. The pictured display was extra.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        349,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "coco-e",
+    "name": "TRS-80 Colour Computer · 16K Extended",
+    "year": 1983,
+    "shape": "keys",
+    "note": "Extended BASIC cost an extra C$150 over the standard machine in this flyer.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        499,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "coco32",
+    "name": "TRS-80 Colour Computer · 32K Extended",
+    "year": 1983,
+    "shape": "keys",
+    "note": "The 26-3003 doubled memory again. A pair of joysticks was advertised separately for C$37.95.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        649,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "four1",
+    "name": "TRS-80 Model 4 · one drive",
+    "year": 1983,
+    "shape": "crt",
+    "note": "Radio Shack listed the 64K single-drive 26-1068 alongside the dual-drive version.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        2499,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "four2",
+    "name": "TRS-80 Model 4 · two drives",
+    "year": 1983,
+    "shape": "crt",
+    "note": "The second disk drive added C$500 to the 64K Model 4 in this ad.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        2999,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "m83",
+    "name": "TRS-80 Model 100 · 8K",
+    "year": 1983,
+    "shape": "flat",
+    "note": "Portable model 26-3801 had a built-in LCD and modem. Compare the very same catalogue number in the 1985 Christmas sale.",
+    "publisher": "The Pilot · May 18, 1983",
+    "prices": {
+      "CAD": [
+        1099,
+        "https://dai.mun.ca/pdfs/lewispilot/Pilot19830518.pdf#page=41"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "mac",
+    "name": "Apple Macintosh",
+    "year": 1984,
+    "shape": "mac",
+    "note": "The original 128K Macintosh came with a mouse, keyboard and built-in monochrome screen. See the January announcement for the introductory software offer.",
+    "publisher": "Apple announcement at Stanford",
+    "prices": {
+      "USD": [
+        2495,
+        "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "at",
+    "name": "IBM PC/AT",
+    "year": 1984,
+    "shape": "crt",
+    "note": "The museum gives an approximate selling price for the AT. Its floppy drives could handle higher-density disks.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        4000,
+        "https://www.computerhistory.org/timeline/1984/#169ebbe2ad45559efbc6eb35720ebd40"
+      ]
+    },
+    "approx": true
+  },
+  {
+    "id": "vic-ca",
+    "name": "Commodore VIC-20",
+    "year": 1984,
+    "shape": "keys",
+    "note": "The Bay advertised this special in Newfoundland beside cassette recorders and televisions. A data cassette unit was another C$49.",
+    "publisher": "The Compass · March 14, 1984",
+    "prices": {
+      "CAD": [
+        149,
+        "https://dai.mun.ca/pdfs/compass/Compass19840314.pdf#page=13"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "amiga",
+    "name": "Commodore Amiga 1000",
+    "year": 1985,
+    "shape": "crt",
+    "note": "The quoted price excludes the monitor. The designers left signatures inside the case.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        1295,
+        "https://www.computerhistory.org/timeline/1985/#169ebbe2ad45559efbc6eb357206a643"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "turbo",
+    "name": "PC’s Limited Turbo PC",
+    "year": 1985,
+    "shape": "crt",
+    "note": "Michael Dell’s early company sold this IBM-compatible desktop directly to customers.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        795,
+        "https://www.computerhistory.org/timeline/1985/#169ebbe2ad45559efbc6eb35720cfdc1"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "m85",
+    "name": "TRS-80 Model 100 · 8K",
+    "year": 1985,
+    "shape": "flat",
+    "note": "Radio Shack advertised catalogue number 26-3801 again for Christmas, C$700 below its 1983 Newfoundland ad.",
+    "publisher": "The Beacon · November 6, 1985",
+    "prices": {
+      "CAD": [
+        399,
+        "https://dai.mun.ca/pdfs/ganderbeacon/GanderBeacon19851106.pdf#page=25"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "m24",
+    "name": "TRS-80 Model 100 · 24K",
+    "year": 1985,
+    "shape": "flat",
+    "note": "The 24K portable listed for C$300 more than the 8K version in the same Gander ad.",
+    "publisher": "The Beacon · November 6, 1985",
+    "prices": {
+      "CAD": [
+        699,
+        "https://dai.mun.ca/pdfs/ganderbeacon/GanderBeacon19851106.pdf#page=25"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "cc2",
+    "name": "Colour Computer 2 · 16K Standard",
+    "year": 1985,
+    "shape": "keys",
+    "note": "Radio Shack’s Christmas sale brought the 16K Standard BASIC machine below C$90.",
+    "publisher": "The Beacon · November 6, 1985",
+    "prices": {
+      "CAD": [
+        89.95,
+        "https://dai.mun.ca/pdfs/ganderbeacon/GanderBeacon19851106.pdf#page=25"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "cc2e",
+    "name": "Colour Computer 2 · 16K Extended",
+    "year": 1985,
+    "shape": "keys",
+    "note": "An extra C$10 bought Extended BASIC in this Gander Christmas sale.",
+    "publisher": "The Beacon · November 6, 1985",
+    "prices": {
+      "CAD": [
+        99.95,
+        "https://dai.mun.ca/pdfs/ganderbeacon/GanderBeacon19851106.pdf#page=25"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "cc264",
+    "name": "Colour Computer 2 · 64K Extended",
+    "year": 1985,
+    "shape": "keys",
+    "note": "The 64K Extended BASIC version cost C$100 more than the 16K Extended model in the same advertisement.",
+    "publisher": "The Beacon · November 6, 1985",
+    "prices": {
+      "CAD": [
+        199.95,
+        "https://dai.mun.ca/pdfs/ganderbeacon/GanderBeacon19851106.pdf#page=25"
+      ]
+    },
+    "approx": false,
+    "advert": true
+  },
+  {
+    "id": "next",
+    "name": "NeXT Cube",
+    "year": 1988,
+    "shape": "cube",
+    "note": "The museum records this base price for the black workstation unveiled by Steve Jobs.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        6500,
+        "https://www.computerhistory.org/timeline/1988/#169ebbe2ad45559efbc6eb357201007e"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "laser",
+    "name": "Laser 128",
+    "year": 1988,
+    "shape": "keys",
+    "note": "VTech built a compact Apple II compatible. The date follows the museum timeline entry.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        479,
+        "https://www.computerhistory.org/timeline/1988/#169ebbe2ad45559efbc6eb3572067dc7"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "portable",
+    "name": "Macintosh Portable",
+    "year": 1989,
+    "shape": "laptop",
+    "note": "An active-matrix display and a trackball went into this battery-powered portable Macintosh.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        6500,
+        "https://www.computerhistory.org/timeline/1989/#169ebbe2ad45559efbc6eb357200dae2"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "bondi",
+    "name": "iMac G3",
+    "year": 1998,
+    "shape": "bondi",
+    "note": "Approximate museum price for the Bondi Blue all-in-one with a 233 MHz G3.",
+    "publisher": "Computer History Museum",
+    "prices": {
+      "USD": [
+        1300,
+        "https://www.computerhistory.org/timeline/1998/#169ebbe2ad45559efbc6eb35720b6348"
+      ]
+    },
+    "approx": true
+  },
+  {
+    "id": "clam",
+    "name": "iBook G3",
+    "year": 2000,
+    "shape": "clam",
+    "note": "The February 2000 revision retained the colourful clamshell. This is the standard model in that announcement.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1599,
+        "https://www.apple.com/newsroom/2000/02/16Apple-Enhances-iBook-Line/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "ice",
+    "name": "iBook 500 MHz",
+    "year": 2001,
+    "shape": "laptop",
+    "note": "Apple traded the clamshell for a white enclosure. This is the entry CD-ROM configuration.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1299,
+        "https://www.apple.com/newsroom/2001/05/01Apple-Unveils-All-New-iBook/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "lamp",
+    "name": "iMac G4",
+    "year": 2002,
+    "shape": "lamp",
+    "note": "A 15-inch flat panel sits on an adjustable arm above the computer. This price is for the entry configuration.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1299,
+        "https://www.apple.com/newsroom/2002/01/07Apple-Unveils-the-New-iMac/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "mini",
+    "name": "Mac mini",
+    "year": 2005,
+    "shape": "mini",
+    "note": "The first Mac mini used a G4 processor. Its starting price assumes you supply the screen, keyboard and mouse.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        499,
+        "https://www.apple.com/newsroom/2005/01/11Apple-Introduces-Mac-mini/"
+      ],
+      "CAD": [
+        629,
+        "https://www.apple.com/ca/newsroom/2005/01/11Apple-Introduces-Mac-mini/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "pro",
+    "name": "MacBook Pro",
+    "year": 2006,
+    "shape": "laptop",
+    "note": "The January announcement priced the first 15-inch Intel MacBook Pro in two configurations. This is the lower price.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1999,
+        "https://www.apple.com/newsroom/2006/01/10Apple-Introduces-MacBook-Pro/"
+      ],
+      "CAD": [
+        2299,
+        "https://www.apple.com/ca/newsroom/2006/01/10Apple-Introduces-MacBook-Pro/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "book",
+    "name": "MacBook",
+    "year": 2006,
+    "shape": "laptop",
+    "note": "The white entry model in the May announcement has a 13-inch widescreen display and an Intel Core Duo.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1099,
+        "https://www.apple.com/newsroom/2006/05/16Apple-Unveils-New-MacBook-Featuring-Intel-Core-Duo-Processors/"
+      ],
+      "CAD": [
+        1249,
+        "https://www.apple.com/ca/newsroom/2006/05/16Apple-Unveils-New-MacBook-Featuring-Intel-Core-Duo-Processors/"
+      ]
+    },
+    "approx": false
+  },
+  {
+    "id": "alu",
+    "name": "Aluminium iMac",
+    "year": 2007,
+    "shape": "flat",
+    "note": "The entry 20-inch aluminium and glass model from the August announcement.",
+    "publisher": "Apple Newsroom",
+    "prices": {
+      "USD": [
+        1199,
+        "https://www.apple.com/newsroom/2007/08/07Apple-Unveils-New-iMac/"
+      ],
+      "CAD": [
+        1299,
+        "https://www.apple.com/ca/newsroom/2007/08/07Apple-Unveils-New-iMac/"
+      ]
+    },
+    "approx": false
+  }
+]
